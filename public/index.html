@@ -942,19 +942,18 @@ function soloReveal(answerIndex) {
   });
 
   const revealText = q.type === 'mc' ? q.options[q.a] : (q.a ? 'True' : 'False');
-  document.getElementById('sg-correct-text').textContent = revealText;
-  document.getElementById('sg-reveal').style.display = correct ? 'flex' : 'none';
-  if (!correct) {
-    document.getElementById('sg-reveal').style.display = 'flex';
-    document.getElementById('sg-reveal').style.background = 'rgba(239,68,68,0.1)';
-    document.getElementById('sg-reveal').style.borderColor = 'var(--red)';
-    document.getElementById('sg-reveal').style.color = 'var(--red)';
-    document.getElementById('sg-reveal').innerHTML = '❌ Correct: ' + revealText;
+  const revealEl = document.getElementById('sg-reveal');
+  revealEl.style.display = 'flex';
+  if (correct) {
+    revealEl.style.background = 'rgba(34,197,94,0.1)';
+    revealEl.style.borderColor = 'var(--green)';
+    revealEl.style.color = 'var(--green)';
+    revealEl.textContent = '✅ ' + revealText;
   } else {
-    document.getElementById('sg-reveal').style.background = 'rgba(34,197,94,0.1)';
-    document.getElementById('sg-reveal').style.borderColor = 'var(--green)';
-    document.getElementById('sg-reveal').style.color = 'var(--green)';
-    document.getElementById('sg-reveal').innerHTML = '✅ ' + revealText;
+    revealEl.style.background = 'rgba(239,68,68,0.1)';
+    revealEl.style.borderColor = 'var(--red)';
+    revealEl.style.color = 'var(--red)';
+    revealEl.textContent = '❌ Correct: ' + revealText;
   }
 
   if (correct) {
